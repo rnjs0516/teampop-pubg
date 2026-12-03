@@ -237,7 +237,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-si
   </div>
 
   <div class="sec">
-    <div><span class="eyebrow">Hall of fame</span><h2>항목별 1위</h2></div>
+    <div><span class="eyebrow">Hall of fame</span><h2>항목별 1위 <small style="font-size:.55em;font-weight:500;opacity:.65">스쿼드 경기 기준</small></h2></div>
     <span class="meta" id="award-meta"></span>
   </div>
   <div class="awards" id="awards"></div>
@@ -1042,11 +1042,12 @@ function renderAwards(){
       (empty ? (blocked ? "텔레메트리 미집계" : "기록 없음") : esc(aw.value(win)))+
       "</span></span></div>";
   }).join("");
-  document.getElementById("award-note").textContent = hasT
+  const basis = "스쿼드 경기 " + state.matches.length + "판 기준입니다. 위쪽 멤버 카드는 시즌 전체 랭크 통계라 숫자가 조금 다를 수 있습니다. ";
+  document.getElementById("award-note").textContent = basis + (hasT
     ? "위기 해결사·무기 장인·선봉장·폭파 전문가·몸빵 장인은 경기 텔레메트리에서 계산했습니다" +
       (state.telemetryAt ? " (" + state.telemetryAt + " 기준)." : ".") +
       " 에임 장인은 5킬 이상인 멤버만 후보입니다."
-    : "위기 해결사·무기 장인·선봉장·폭파 전문가는 경기 텔레메트리가 있어야 계산됩니다. 상단 갱신 패널의 정밀 분석을 실행하세요.";
+    : "위기 해결사·무기 장인·선봉장·폭파 전문가는 경기 텔레메트리가 있어야 계산됩니다. 상단 갱신 패널의 정밀 분석을 실행하세요.");
 }
 
 /* ---------- render ---------- */
