@@ -20,6 +20,16 @@
 "s": "4",
 "t": "Platinum"
 },
+"account.0262cd59fe834837afd5b8aabd875f33": {
+"at": "2026-12-05",
+"dmg": 308,
+"kda": 2.05,
+"n": 224,
+"name": "Junie_24",
+"rp": 2609,
+"s": "4",
+"t": "Crystal"
+},
 "account.037bc0c90ae1435ea8386075e890ffdc": {
 "at": "2026-11-23",
 "dmg": 124,
@@ -390,6 +400,16 @@
 "s": "2",
 "t": "Gold"
 },
+"account.2e75d83ab49444ada13202d20652523f": {
+"at": "2026-12-05",
+"dmg": 121,
+"kda": 0.84,
+"n": 176,
+"name": "HqNuri",
+"rp": 2403,
+"s": "2",
+"t": "Platinum"
+},
 "account.2e8c56dfe7a545b6891b4fd680a5cac4": {
 "at": "2026-11-23",
 "dmg": 304,
@@ -417,6 +437,16 @@
 "n": 234,
 "name": "YUjin_S2_",
 "rp": 2417,
+"s": "2",
+"t": "Platinum"
+},
+"account.301ab253008348a88e1636a582d510e0": {
+"at": "2026-12-05",
+"dmg": 227,
+"kda": 1.48,
+"n": 151,
+"name": "20140607_TRG",
+"rp": 2448,
 "s": "2",
 "t": "Platinum"
 },
@@ -448,6 +478,16 @@
 "name": "Zzachine_e",
 "rp": 2324,
 "s": "3",
+"t": "Platinum"
+},
+"account.33e9bb9760db4fa79b24e562d5f1a035": {
+"at": "2026-12-05",
+"dmg": 163,
+"kda": 1.06,
+"n": 164,
+"name": "90s_Dona",
+"rp": 2498,
+"s": "2",
 "t": "Platinum"
 },
 "account.3459bbd33717417dbcf99c4c8a7e0399": {
@@ -570,6 +610,16 @@
 "s": "4",
 "t": "Platinum"
 },
+"account.4054963256894a53ab69cc129c24be27": {
+"at": "2026-12-05",
+"dmg": 160,
+"kda": 1.15,
+"n": 179,
+"name": "mtmt4318",
+"rp": 2342,
+"s": "3",
+"t": "Platinum"
+},
 "account.40aa7e2856144c4aab4ed387eada0a2e": {
 "at": "2026-12-03",
 "dmg": 276,
@@ -689,6 +739,16 @@
 "rp": 2633,
 "s": "4",
 "t": "Crystal"
+},
+"account.4a783b3989b947eebdef6ee212e0df47": {
+"at": "2026-12-05",
+"dmg": 120,
+"kda": 0.92,
+"n": 126,
+"name": "WAMA_TRG",
+"rp": 2116,
+"s": "1",
+"t": "Gold"
 },
 "account.4a9eb9964f4b451aae47d568dc5e63cb": {
 "at": "2026-11-23",
@@ -979,6 +1039,16 @@
 "rp": 2051,
 "s": "2",
 "t": "Gold"
+},
+"account.739e5da4f676454bbffb3aa7a3f006da": {
+"at": "2026-12-05",
+"dmg": 162,
+"kda": 1.18,
+"n": 153,
+"name": "X_X-BARISTA",
+"rp": 2225,
+"s": "4",
+"t": "Platinum"
 },
 "account.750471f8e81e4b2e8d26b7c4dc1c2f36": {
 "at": "2026-11-23",
@@ -1380,6 +1450,16 @@
 "s": "1",
 "t": "Platinum"
 },
+"account.a8a5f580d1484691a3d108aa807a22e0": {
+"at": "2026-12-05",
+"dmg": null,
+"kda": null,
+"n": 0,
+"name": "TOKI_JUDDY",
+"rp": 0,
+"s": null,
+"t": null
+},
 "account.a8d12e13aa51446c96c8c268dd307252": {
 "at": "2026-11-23",
 "dmg": 198,
@@ -1530,6 +1610,16 @@
 "s": "4",
 "t": "Platinum"
 },
+"account.b60339153af7401f9d20825f1c11fa02": {
+"at": "2026-12-05",
+"dmg": 242,
+"kda": 1.29,
+"n": 305,
+"name": "BOSS_B_O_S_S",
+"rp": 2709,
+"s": "3",
+"t": "Crystal"
+},
 "account.b61598fefbf64c9e9b35f8d8be26e872": {
 "at": "2026-11-23",
 "dmg": 148,
@@ -1539,6 +1629,16 @@
 "rp": 2155,
 "s": "1",
 "t": "Gold"
+},
+"account.b8c1037a136e4949ac3a6589b3852a67": {
+"at": "2026-12-05",
+"dmg": 127,
+"kda": 0.93,
+"n": 97,
+"name": "LinYouxiiii",
+"rp": 2295,
+"s": "4",
+"t": "Platinum"
 },
 "account.b9817adb7ad74bb584102c2143292dd4": {
 "at": "2026-11-23",
@@ -1609,6 +1709,16 @@
 "rp": 2140,
 "s": "1",
 "t": "Gold"
+},
+"account.be3686ceb6fa4b6ab7c3ebddf78aeacd": {
+"at": "2026-12-05",
+"dmg": 281,
+"kda": 2.09,
+"n": 207,
+"name": "offcialhigedan",
+"rp": 2478,
+"s": "2",
+"t": "Platinum"
 },
 "account.be461c1bf64c49569ec8fd67f93e6630": {
 "at": "2026-12-03",
@@ -2089,6 +2199,16 @@
 "rp": 2198,
 "s": "1",
 "t": "Gold"
+},
+"account.ec86b4f9822544c19ee221bb60959407": {
+"at": "2026-12-05",
+"dmg": 308,
+"kda": 3.16,
+"n": 66,
+"name": "Jilinnae",
+"rp": 2850,
+"s": "2",
+"t": "Crystal"
 },
 "account.ecaa33b7fdf84fa29094c955eb70cb76": {
 "at": "2026-11-23",
