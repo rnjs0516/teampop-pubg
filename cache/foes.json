@@ -60,6 +60,16 @@
 "s": "1",
 "t": "Gold"
 },
+"account.0bd4f91b5d3744a695b6bcf3faec4e0f": {
+"at": "2026-12-05",
+"dmg": 328,
+"kda": 2.43,
+"n": 106,
+"name": "EHS_DDuBi",
+"rp": 2641,
+"s": "4",
+"t": "Crystal"
+},
 "account.0da767a99e9b42d0ac1a4d3959e2fbda": {
 "at": "2026-11-23",
 "dmg": 441,
@@ -1290,6 +1300,16 @@
 "s": "1",
 "t": "Survivor"
 },
+"account.940b76f4f97e429d8caff7b6fa175994": {
+"at": "2026-12-05",
+"dmg": 181,
+"kda": 1.4,
+"n": 113,
+"name": "SPCT_OOPS",
+"rp": 2261,
+"s": "4",
+"t": "Platinum"
+},
 "account.95d98402125c400b89d11a4db66cf608": {
 "at": "2026-12-03",
 "dmg": 286,
@@ -1339,6 +1359,16 @@
 "rp": 1790,
 "s": "1",
 "t": "Silver"
+},
+"account.9aae8d1b97ae4e5b961fb01a4827be87": {
+"at": "2026-12-05",
+"dmg": 154,
+"kda": 0.98,
+"n": 226,
+"name": "foresee2",
+"rp": 2517,
+"s": "1",
+"t": "Platinum"
 },
 "account.9bc16846b0e442c3aa4e8bcf1dc5b397": {
 "at": "2026-11-23",
@@ -1768,6 +1798,16 @@
 "name": "JJkaara",
 "rp": 2387,
 "s": "3",
+"t": "Platinum"
+},
+"account.c4ae623ecb094321a9c660db0b2b23db": {
+"at": "2026-12-05",
+"dmg": 305,
+"kda": 2.39,
+"n": 314,
+"name": "HEABIMSO",
+"rp": 2523,
+"s": "1",
 "t": "Platinum"
 },
 "account.c4f42eb140cd488fa3b7395ffbc8250b": {
