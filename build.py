@@ -335,6 +335,11 @@ for f in found:
         ranked[f["accountId"]] = {}
 
 
+# Every competitive squad game a member played, with or without the rest of the crew:
+# match id -> {name: one-row summary}. Feeds the season-wide best-damage figure.
+PEAK = {}
+
+
 def analyse(mid):
     """Returns the trimmed match dict, or None when it is not a squad game for this crew."""
     m = json.loads(fetch(BASE + "/matches/" + mid, H))
@@ -351,6 +356,18 @@ def analyse(mid):
         mem = [p for p in pids if part.get(p, {}).get("playerId") in NAME]
         if mem and (best is None or len(mem) > len(best[2])):
             best = (it, pids, mem)
+    place = {}
+    for it in inc:
+        if it.get("type") == "roster":
+            for d in it.get("relationships", {}).get("participants", {}).get("data", []):
+                place[d["id"]] = (it.get("attributes", {}).get("stats") or {}).get("rank")
+    for pid, st in part.items():
+        nm = NAME.get(st.get("playerId"))
+        if nm:
+            PEAK.setdefault(mid, {})[nm] = {
+                "id": mid, "dmg": rnd(st.get("damageDealt")), "kills": int(st.get("kills") or 0),
+                "rank": place.get(pid) or st.get("winPlace"), "rosters": rosters,
+                "map": attrs.get("mapName"), "at": attrs.get("createdAt")}
     if not best or len(best[2]) < 2:
         return None, None
     roster, pids, mem = best
@@ -598,6 +615,35 @@ if season_start:
     print("season start %s (from %s) - dropped %d older matches"
           % (season_start, cands[0][2], dropped), file=sys.stderr)
 
+# ---------- season-wide best damage ----------
+# The ranked API has no per-game maximum, so collect it from every competitive squad
+# game each member played - not only the crew's - and keep it across builds in
+# cache/peak.json (the match list only reaches back ~14 days).
+PEAK_CACHE = ROOT / "cache" / "peak.json"
+try:
+    _pk = json.loads(PEAK_CACHE.read_text(encoding="utf-8")).get(cur_season) or {}
+except Exception:
+    _pk = {}
+for m in matches:
+    for nm, s in m["members"].items():
+        PEAK.setdefault(m["id"], {}).setdefault(nm, {
+            "id": m["id"], "dmg": rnd(s.get("damageDealt")), "kills": int(s.get("kills") or 0),
+            "rank": m.get("rank"), "rosters": m.get("rosters"), "map": m.get("map"), "at": m.get("at")})
+for mid, rows in PEAK.items():
+    for nm, row in rows.items():
+        if season_start and (row["at"] or "") < season_start:
+            continue
+        e = _pk.setdefault(nm, {"ids": [], "best": None})
+        if mid not in e["ids"]:
+            e["ids"].append(mid)
+        if not e["best"] or (row["dmg"] or 0) > (e["best"]["dmg"] or 0):
+            e["best"] = row
+PEAK_CACHE.parent.mkdir(parents=True, exist_ok=True)
+PEAK_CACHE.write_text(json.dumps({cur_season: _pk}, ensure_ascii=False, indent=0, sort_keys=True),
+                      encoding="utf-8")
+peak = {nm: dict(e["best"], n=len(e["ids"])) for nm, e in _pk.items() if e.get("best")}
+print("최고 딜 후보 경기: %s" % {nm: len(e["ids"]) for nm, e in _pk.items()}, file=sys.stderr)
+
 season_weapons = collections.defaultdict(collections.Counter)
 for m in matches:
     for nm, s in m["members"].items():
@@ -673,7 +719,7 @@ seed = {"fetchedAt": datetime.now(KST).strftime("%Y-%m-%d %H:%M"),
                     for nm, c in season_weapons.items()},
         "matches": matches,
         "foes": {aid: known[aid] for aid in names if aid in known},
-        "foesPending": foes_pending}
+        "foesPending": foes_pending, "peak": peak}
 if not matches:
     sys.exit("이번 시즌 경쟁전 스쿼드 경기를 찾지 못했습니다. 기존 페이지를 그대로 둡니다.")
 

@@ -395,6 +395,7 @@ const state = {
   weapons: SEED.weapons || {}, telemetryAt: SEED.telemetry ? SEED.fetchedAt : null,
   highlights: SEED.highlights || [],
   foes: SEED.foes || {}, foesPending: SEED.foesPending || 0,
+  peak: SEED.peak || {},
   metric: "kd", sort: {k:"rp", dir:-1}
 };
 
@@ -864,6 +865,13 @@ function bestDamage(){
       if(t && t.dmgIn!=null){ o.tN++; o.tIn+=+t.dmgIn; o.tEn+=+(t.dmgEnemy||0); }
     });
   });
+  /* the build also scans the games each member played without the crew */
+  Object.keys(out).forEach(n=>{
+    const p=(state.peak||{})[n], o=out[n]; if(!p) return;
+    o.n=Math.max(o.n, +p.n||0);
+    if(+p.dmg>o.dmg){ o.dmg=+p.dmg;
+      o.match={map:p.map, at:p.at, rank:p.rank, rosters:p.rosters, members:{[n]:{kills:p.kills}}}; }
+  });
   return out;
 }
 const rows = () => {
@@ -1080,9 +1088,9 @@ function renderTable(){
     }).join("")+"</tr>").join("");
   const cov=data.filter(r=>r.bestN>0);
   document.getElementById("cmp-note").textContent = cov.length
-    ? "최고 딜은 시즌 경기 중 단일 경기 최고값입니다. 경쟁전 시즌 API에 경기별 최고 딜 항목이 없어 경기 데이터에서 계산했고, 스쿼드 2인 이상이 함께한 경기만 모으므로 멤버별 "+
+    ? "최고 딜은 시즌 경쟁전 중 단일 경기 최고값입니다. 시즌 API에 경기별 최고 딜 항목이 없어 경기 데이터에서 계산했고, 다른 사람과 한 경기도 포함하지만 PUBG가 경기 목록을 약 14일치만 주기 때문에 수집을 시작하기 전 경기는 빠질 수 있습니다. 멤버별 "+
       Math.min.apply(null,cov.map(r=>r.bestN))+"~"+Math.max.apply(null,cov.map(r=>r.bestN))+
-      "경기 기준입니다. 평균 받은 피해도 같은 경기들에서 텔레메트리로 계산했고, 기절 후 피해는 PUBG가 0으로 기록해 빠집니다. 나머지 열은 경쟁전 API의 시즌 전체 값입니다."
+      "경기 기준입니다. 평균 받은 피해는 스쿼드 경기에서 텔레메트리로 계산했고, 기절 후 피해는 PUBG가 0으로 기록해 빠집니다. 나머지 열은 경쟁전 API의 시즌 전체 값입니다."
     : "";
   document.querySelectorAll("#cmp-tbl thead button").forEach(b=>{
     b.onclick=()=>{
