@@ -301,7 +301,8 @@ const mapName = m => MAPS[m] || String(m || "알 수 없는 맵").replace(/_Main
 
 /* lower:true means a smaller value is better (average placement) */
 const METRICS = [
-  {k:"kd",      label:"KDA",      fmt:v=>v.toFixed(2), title:r=>"(킬 "+r.kills+" + 어시 "+r.assists+") / 데스 "+r.deaths},
+  {k:"kd",      label:"K/D",      fmt:v=>v.toFixed(2), title:r=>"킬 "+r.kills+" / 데스 "+r.deaths},
+  {k:"kda",     label:"KDA",      fmt:v=>v.toFixed(2), title:r=>"(킬 "+r.kills+" + 어시 "+r.assists+") / 데스 "+r.deaths},
   {k:"avgDmg",  label:"평균 딜",   fmt:v=>Math.round(v).toLocaleString("ko-KR")},
   {k:"bestDmg", label:"최고 딜",   fmt:v=>v?Math.round(v).toLocaleString("ko-KR"):"—",
    title:r=>r.bestMatch
@@ -838,7 +839,8 @@ function derive(p){
   return {
     name:p.name, rounds:r, kills:+(s.kills||0), deaths:+(s.deaths||0),
     assists:+(s.assists||0),
-    kd:(+(s.kills||0)+(+(s.assists||0)))/Math.max(+(s.deaths||0),1),
+    kd:(+(s.kills||0))/Math.max(+(s.deaths||0),1),
+    kda:(+(s.kills||0)+(+(s.assists||0)))/Math.max(+(s.deaths||0),1),
     avgDmg: r ? (+(s.damage||0))/r : 0,
     avgRank: s.avgRank || null,
     t10Pct: r ? (+(s.top10s||0))/r*100 : 0,
