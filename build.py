@@ -60,7 +60,7 @@ def yt_id(u):
     return None
 
 
-HL_KEEP = 3     # clips per member on the page
+HL_KEEP = 0     # clips per member on the page (0 = no limit)
 
 
 def txt_rows():
@@ -170,7 +170,7 @@ def load_highlights():
     seen, kept = collections.Counter(), []
     for c in out:
         seen[c["player"]] += 1
-        if seen[c["player"]] <= HL_KEEP:
+        if not HL_KEEP or seen[c["player"]] <= HL_KEEP:
             kept.append(c)
     if len(kept) < len(out):
         print("  멤버당 %d개까지만 올립니다 - 오래된 %d개 제외" % (HL_KEEP, len(out) - len(kept)), file=sys.stderr)

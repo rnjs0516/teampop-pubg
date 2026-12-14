@@ -2,8 +2,8 @@
 """하이라이트 클립을 highlights.json 에 추가/확인/삭제합니다.
 
   python clip.py "https://youtu.be/XXXX" -p gunerz_ -t "1v4 클러치"
-      -> gunerz_ 의 클립으로 등록. 멤버당 3개까지 유지하고, 넘으면 그 멤버의
-         가장 오래된 클립을 빼고 알려줍니다.
+      -> gunerz_ 의 클립으로 등록. 개수 제한은 없습니다 (KEEP 을 바꾸면 그 멤버의
+         그 수를 넘는 가장 오래된 클립을 빼고 알려줍니다).
   python clip.py "https://youtu.be/XXXX" -p gunerz_ -t "1v4 클러치" -m 3
       -> (선택) --matches 목록의 3번 경기에 연결 - 그 경기 카드에 ▶ 버튼이 붙습니다
   python clip.py --matches          최근 경기 목록 보기
@@ -23,7 +23,7 @@ HL = ROOT / "highlights.json"
 DATA = ROOT / "docs" / "data.json"
 KST = timezone(timedelta(hours=9))
 SHOW = 20
-KEEP = 3        # clips per member
+KEEP = 0        # clips per member (0 = no limit)
 MAPS = {"Baltic_Main": "에란겔", "Erangel_Main": "에란겔", "Desert_Main": "미라마",
         "Savage_Main": "사녹", "DihorOtok_Main": "비켄디", "Tiger_Main": "태이고",
         "Neon_Main": "론도", "Kiki_Main": "데스턴", "Summerland_Main": "카라킨",
@@ -155,11 +155,11 @@ rows.append(row)
 # keep the newest KEEP per member: drop that member's oldest beyond the cap
 mine = [i for i, c in enumerate(rows) if c.get("player") == a.player]
 mine.sort(key=lambda i: (rows[i].get("date") or "", i))
-for i in sorted(mine[:max(0, len(mine) - KEEP)], reverse=True):
+for i in sorted(mine[:max(0, len(mine) - KEEP)] if KEEP else [], reverse=True):
     print("%s 의 클립이 %d개를 넘어 가장 오래된 것을 뺐습니다: %s (%s)"
           % (a.player, KEEP, rows[i].get("title"), rows[i].get("date")))
     rows.pop(i)
 save(rows)
-print("\n추가했습니다. 현재 %d개 (%s %d개)." % (len(rows), a.player, min(len(mine), KEEP)))
+print("\n추가했습니다. 현재 %d개 (%s %d개)." % (len(rows), a.player, min(len(mine), KEEP) if KEEP else len(mine)))
 show(rows)
 print("\n이제 update.bat 을 실행하면 페이지에 반영되고 푸시됩니다.")
