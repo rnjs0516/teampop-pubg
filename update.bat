@@ -24,7 +24,7 @@ if errorlevel 1 (
   exit /b 1
 )
 
-git add docs cache
+git add docs cache highlights.json highlights.txt
 git diff --cached --quiet && (
   echo [%date% %time%] no change
   exit /b 0
