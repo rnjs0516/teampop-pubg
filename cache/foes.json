@@ -70,6 +70,16 @@
 "s": "1",
 "t": "Gold"
 },
+"account.0b1c970f222d44a487d92b77486347c2": {
+"at": "2026-12-31",
+"dmg": 230,
+"kda": 2.1,
+"n": 42,
+"name": "Sakazkl",
+"rp": 2171,
+"s": "1",
+"t": "Gold"
+},
 "account.0bd4f91b5d3744a695b6bcf3faec4e0f": {
 "at": "2026-12-05",
 "dmg": 328,
@@ -330,6 +340,16 @@
 "s": "2",
 "t": "Platinum"
 },
+"account.27b86f53af1c4dac82e2ee6f0a0a3343": {
+"at": "2026-12-31",
+"dmg": 304,
+"kda": 2.72,
+"n": 29,
+"name": "1999_G2",
+"rp": 2266,
+"s": "4",
+"t": "Platinum"
+},
 "account.28da051b6f694c30915e2d7b657c6287": {
 "at": "2026-11-23",
 "dmg": 171,
@@ -519,6 +539,16 @@
 "rp": 2128,
 "s": "1",
 "t": "Gold"
+},
+"account.37133be8f7154896b8752786709c88b8": {
+"at": "2026-12-31",
+"dmg": 130,
+"kda": 1.19,
+"n": 155,
+"name": "GUN_MANDOOO",
+"rp": 2261,
+"s": "4",
+"t": "Platinum"
 },
 "account.3a32058ea6334572bd4170f6c1a8e64c": {
 "at": "2026-11-23",
@@ -998,6 +1028,16 @@
 "name": "MCND_JOB_NOM",
 "rp": 2308,
 "s": "3",
+"t": "Platinum"
+},
+"account.5f76dfdeafe742108054f1aa3744275f": {
+"at": "2026-12-31",
+"dmg": 211,
+"kda": 1.75,
+"n": 613,
+"name": "REMINE-_-",
+"rp": 2224,
+"s": "4",
 "t": "Platinum"
 },
 "account.604ce9233d2f4224b4031756c07bbab7": {
@@ -1600,6 +1640,16 @@
 "s": "1",
 "t": "Platinum"
 },
+"account.a783bc20026d4b69b4bf22b67465401f": {
+"at": "2026-12-31",
+"dmg": 292,
+"kda": 1.94,
+"n": 164,
+"name": "iliiillililil1",
+"rp": 2271,
+"s": "4",
+"t": "Platinum"
+},
 "account.a8a5f580d1484691a3d108aa807a22e0": {
 "at": "2026-12-05",
 "dmg": null,
@@ -1629,6 +1679,16 @@
 "rp": 2329,
 "s": "3",
 "t": "Platinum"
+},
+"account.aa8de620d9a942d3bb71dfcfcc4d15b8": {
+"at": "2026-12-31",
+"dmg": 130,
+"kda": 0.81,
+"n": 144,
+"name": "LeakDetective",
+"rp": 2072,
+"s": "2",
+"t": "Gold"
 },
 "account.ab678ac3048449ffa7525f096347fed1": {
 "at": "2026-11-23",
@@ -2017,6 +2077,16 @@
 "n": 33,
 "name": "kingchxn-",
 "rp": 2635,
+"s": "4",
+"t": "Crystal"
+},
+"account.cb1af26398b6447fb70e5c4d530c45a0": {
+"at": "2026-12-31",
+"dmg": 258,
+"kda": 1.49,
+"n": 154,
+"name": "sxok_k",
+"rp": 2604,
 "s": "4",
 "t": "Crystal"
 },
